@@ -27,10 +27,10 @@ We encourage you complete the labs and exercises in the given order as this is t
 
 
 ### Why Don't I See Any Labs Yet? Where Is Lab 3? Why is my Challenge Portal missing Labs?
-The labs will have a staggered release:
-Labs 0 & 1: 9am EST / 3pm CEST on Wednesday, June 5
-Lab 2: 4am EST / 10am CEST on Thursday, June 6
-Lab 3 onwards: TBC
+The labs will have a staggered release:  
+Labs 0 & 1: 9am EST / 3pm CEST on Wednesday, June 5  
+Lab 2: 4am EST / 10am CEST on Thursday, June 6  
+Lab 3 onwards: TBC  
 
 
 ### How do I submit an answer?
