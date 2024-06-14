@@ -74,4 +74,75 @@ If you cannot access the Discord and are experiencing login issues, please send 
 In recent years we’ve seen an exciting increase in the number of local Challenge get-togethers held by Qiskit community members. We encourage you all to get a group together in your community to tackle the Challenge! Please reach out to us via the Challenge Discord or [quantum.events@us.ibm.com](quantum.events@us.ibm.com) and let us know if you do end up hosting a Challenge Party!
 
 
+**What's the difference between the ! command vs % command in a jupyter notebook?**
 
+! command will run the command in your shell. ie if you want to run directly into the terminal / command prompt, it's recommended to use the ! command. 
+% command is the magic command developed by the jupyter team to make sure commands are shimmed to be sent to the jupyter / python kernel you are currently using. Heres some more fun action available with the magic command: https://medium.com/@marc.bolle/learn-these-15-magic-commands-in-jupyter-notebook-to-save-time-a864ca9b15c7
+
+Why is this useful?
+
+Running `pip install` via the `!` can have some dire issues. In fact, the `!` may install packages into the base conda environment both locally or even on qBraid which is the base environment where all your subsequent conda environments are created.  Therefore, you run the risk of a trickle down affect where pip installing into the original base conda environment can mangle future environments.
+
+In addition, I saw a few users who !pip install  and ran into the issue where they installed the environment, but the kernel didn't recognize the package. This goes back to having installed the package into the base (wrong) enironment. The current kernel may detect that it's installed since it inherits from the base environment, but may not be able to import said package since it's not in the /python/site-packages it is referencing!
+
+In general most users who use jupyterlab run a local solution or a single environment solution where you can get away with using the !, but the jupyter team have explicitly developed a solution to avoid mangling environments (which at qBraid we also add another layer of abstraction to take care of dependcies and conflicts). 
+
+Please use the above features to save yourself the time and hassle 🙂
+
+
+**If you are receiving a "401 Error" while trying to connect to Qiskit Runtime:**
+Please log in to IBM Quantum Platform to refresh your IBM Quantum API token and optionally run `QiskitRuntimeService.save_account(channel="ibm_quantum", token="<MY_IBM_QUANTUM_TOKEN>", set_as_default=True, overwrite=True)` to update your saved credentials.
+Full documentation for this issue can be found [here](https://docs.quantum.ibm.com/start/setup-channel)
+
+
+**Common issues and solutions:**
+Issue: (ModuleNotFoundError: No module named 'qiskit_transpiler_service')
+Solution: Restart your kernel and run this cell along with your other installs !pip install qiskit-transpiler-service --upgrade
+
+Issue: 401 error, 403 error, or "[Errno 2] No such file or directory: 'C:\Users\name.qiskit\qiskit-ibm.json'"
+Possible solutions:
+Please log in to IBM Quantum Platform to refresh your IBM Quantum API token and run:
+`QiskitRuntimeService.save_account(
+    channel="ibm_quantum",
+    token="<MY_IBM_QUANTUM_TOKEN>",
+    set_as_default=True,
+    # Use 'overwrite=True' if you're updating your token.
+    overwrite=True,
+)
+ # Load saved credentials
+service = QiskitRuntimeService()`
+to update your saved credentials and save your account locally.
+Full documentation for this issue can be found [here](https://docs.quantum.ibm.com/start/setup-channel)
+
+OR for 401 Client Error
+
+If you have been logging in with a third party, you may need to create an IBMid with your email in order to move forward.
+For those facing 401 error, please make sure that you run the cell in the Setup section of EACH lab that contains `%set_env QXToken=`. You need to run that every time you restart a kernel or changing from one notebook to another. Please also make sure that there is no space or other characters after `=`. In addition, do so BEFORE importing the grader. If you have already run the cell that imports the grader, you need to restart the kernel, run `%set_env QXToken=` and then import the grader. 
+
+
+**Lab 2 - Graphviz**
+Tip: You may have to install graphviz for Lab 2. You can find installation instructions here: https://graphviz.org/download/
+
+**Lab 3 Tips**
+- For the Lab 3 serverless notebook, you may see a message: `Could not find a version that satisfies the requirement ray<3,>=2.9.3` (from qiskit-serverless). Ensure your Python version is `3.10` and less than `3.12`. This is required by the `ray` module. Python version 3.12 will not work with `ray`.
+- Please upgrade your grader client to version `0.18.11` for Lab 3 grading! Grader can be updated to the laters version with `%pip install git+https://github.com/qiskit-community/Quantum-Challenge-Grader.git --upgrade`
+- Ensure the function titles are `vqe` and `transpile_parallel` for grading. For real-world deployment, the titles can be arbitrary; this restriction is only for grading purposes. 
+- For workloads that you want to deploy to Qiskit Serverless, we recommend you create a working directory solely for your program files. When you run upload(), this entire directory will be tarballed and uploaded
+
+For example, if you have transpile_parallel.py, we recommend you create a /source directory, and put your your working files in /source/transpile_parallel.py
+
+Later, when you setup your workload, add that /source directory to your working_dir parameter:
+
+`transpile_parallel_function = QiskitFunction(
+    title=" # Add your code here ",
+    entrypoint=" # Add your code here ",
+    working_dir="./source",
+    dependencies=["qiskit-transpiler-service"]
+)`
+
+Please ensure all empty sections are filled in the python files.
+- If you are getting `Oops 😕! 'list' object has no attribute 'get'` please review your answer and try again. Please update your graders to version `0.18.12`
+
+
+**Lab 4 Tips**
+- Ex7 - Please specify `dynamical_decoupling` and the `sequence_type` for both options
